@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --color-ink: #0b0e1a;
+  --color-night: #131725;
+  --color-panel: #181e34;
+  --color-brand: #5048e4;
+  --color-violet: #763eeb;
+  --color-lilac: #a998fa;
+  --color-arrow: #f59e2b;
+  --color-money: #3fd934;
+  --color-alert: #ff5d6c;
+  --color-paper: #f4ecd8;
+  --color-mist: #bec8d5;
+}
+
+html, body, #root { height: 100%; margin: 0; background: #07080f; color: #f1f5f9; overflow: hidden; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--color-arrow); outline-offset: 4px; }
+
+.display { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+.flow-text { background: linear-gradient(100deg, #7d74ff, #a45cff); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; padding-right: 0.08em; }
+.gold-text { background: linear-gradient(100deg, #ffc24d, #f0713c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eyebrow { font-size: 20px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--color-lilac); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@keyframes bob { 0%,100% { translate: 0 0 } 50% { translate: 0 -14px } }
+.bob { animation: bob 7s ease-in-out infinite; }
+@keyframes spin-slow { to { rotate: 360deg } }
+@keyframes blink { 50% { opacity: 0 } }
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes marquee { to { translate: -50% 0 } }
+
+.reduce *, .reduce *::before, .reduce *::after { animation: none !important; }
