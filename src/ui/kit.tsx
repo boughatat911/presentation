@@ -1,6 +1,7 @@
 import { animate, motion } from 'motion/react';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useDeckApi } from '../engine/context';
+import { member, type Member } from '../team';
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -63,6 +64,24 @@ export function useSequence(length: number, interval: number, key: unknown = 0, 
     return () => timers.forEach(clearTimeout);
   }, [length, interval, key, start, reduced]);
   return [i, setI] as const;
+}
+
+export function Avatar({ m, size = 56 }: { m: Member; size?: number }) {
+  return (
+    <span className="flex shrink-0 items-center justify-center rounded-full font-extrabold text-white" style={{ width: size, height: size, fontSize: size * 0.36, background: `linear-gradient(140deg, ${m.tint[0]}, ${m.tint[1]})` }}>{m.initials}</span>
+  );
+}
+
+/** Who is speaking now: shown when a new voice takes over. */
+export function SpeakerTag({ id, note, delay = 0.2, className = 'left-[120px] top-[48px]' }: { id: Member['id']; note?: string; delay?: number; className?: string }) {
+  const m = member(id);
+  return (
+    <motion.div key={id} className={`absolute z-10 flex items-center gap-4 rounded-full border border-white/12 bg-white/[.05] py-2 pl-2 pr-7 ${className}`}
+      initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, ease: EASE, delay }}>
+      <Avatar m={m} size={48} />
+      <span className="leading-tight"><span className="block text-[20px] font-bold">{m.name}</span><span className="block text-[15px] font-semibold uppercase tracking-[.2em] text-lilac">{note ?? m.role}</span></span>
+    </motion.div>
+  );
 }
 
 export function Sample({ children = 'Illustrative sample data' }: { children?: ReactNode }) {

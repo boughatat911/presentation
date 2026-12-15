@@ -42,8 +42,8 @@ export default function RevealSlide(_: SlideProps) {
       {!reduced && [0, 1, 2].map((i) => <div key={i} className="ring absolute left-[660px] top-[90px] h-[600px] w-[600px] rounded-full border border-lilac/60 opacity-0" />)}
 
       {/* the logo mark itself is the deck-wide shared element, drawn by the stage */}
-      <motion.div className="absolute left-[510px] top-[590px] w-[900px]" initial={{ clipPath: 'inset(0 100% 0 0)', x: -40 }} animate={{ clipPath: 'inset(0 0% 0 0)', x: 0 }} transition={{ duration: 1.2, ease: EASE, delay: t + 0.45 }}>
-        <img src={asset('assets/wordmark.png')} alt={PRODUCT.name} className="w-full" />
+      <motion.div className="absolute left-[540px] top-[612px] w-[840px]" initial={{ clipPath: 'inset(0 100% 0 0)', x: -40 }} animate={{ clipPath: 'inset(0 0% 0 0)', x: 0 }} transition={{ duration: 1.2, ease: EASE, delay: t + 0.45 }}>
+        <img src={asset('assets/sellerflow-wordmark.png')} alt={PRODUCT.name} className="w-full" />
       </motion.div>
 
       <div className="absolute inset-x-0 top-[790px] text-center">

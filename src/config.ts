@@ -7,6 +7,6 @@ export const PRODUCT = {
 };
 
 // Set VITE_DEMO_URL (see README) when the app is deployed somewhere else.
-export const DEMO_URL: string = import.meta.env.VITE_DEMO_URL || 'http://localhost:3000';
+export const DEMO_URL: string = import.meta.env.VITE_DEMO_URL || 'https://localhost:8443';
 
 export const asset = (p: string) => `./${p}`;

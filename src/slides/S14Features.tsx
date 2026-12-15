@@ -2,14 +2,18 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Banknote, Check, CreditCard, Minus, Paperclip, Plus, RotateCcw, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { SlideProps } from '../engine/context';
-import { Count, EASE, Fade, Reveal, Sample, useSequence } from '../ui/kit';
+import type { Member } from '../team';
+import { Count, EASE, Fade, Reveal, Sample, SpeakerTag, useSequence } from '../ui/kit';
 
-const FEATURES = [
-  { name: 'Ring it up.', can: 'Tap products, add a discount, take cash or card terminal.', solves: 'Mental maths and forgotten lines.', matters: 'The queue moves, and the change is right.' },
-  { name: 'Stock keeps itself.', can: 'Sell, and the shelf count drops on its own. Refund, and it comes back.', solves: 'Counting boxes to know what you have.', matters: 'You reorder before the shelf is empty.' },
-  { name: 'Close with proof.', can: 'Count the drawer and see the difference instantly.', solves: 'The nightly “where did it go?”', matters: 'Every session ends with a clear answer.' },
-  { name: 'Bring your team.', can: 'Invite people by email, give each a role, and set that role’s permissions.', solves: 'One shared login, and no idea who did what.', matters: 'Every sale carries a name.' },
-  { name: 'Ask. Even with a photo.', can: 'Chat with a business assistant, or show it a picture.', solves: 'Being stuck with a question and nobody to ask.', matters: 'A second pair of eyes, whenever you want it.' },
+// owner: who built it (README contributions + git), and who presents it
+const FEATURES: { name: string; owner: Member['id']; area: string; can: string; solves: string; matters: string }[] = [
+  { name: 'Ring it up.', owner: 'naoufal', area: 'Built the caisse', can: 'Tap products, add a discount, take cash or card terminal.', solves: 'Mental maths and forgotten lines.', matters: 'The queue moves, and the change is right.' },
+  { name: 'Stock keeps itself.', owner: 'naoufal', area: 'Built the inventory', can: 'Sell, and the shelf count drops on its own. A full refund puts it back.', solves: 'Counting boxes to know what you have.', matters: 'You reorder before the shelf is empty.' },
+  { name: 'Close with proof.', owner: 'naoufal', area: 'Built the caisse', can: 'Count the drawer and see the difference instantly.', solves: 'The nightly “where did it go?”', matters: 'Every session ends with a clear answer.' },
+  { name: 'Restock with a record.', owner: 'oussama', area: 'Built purchases', can: 'Log what you bought, from whom, at what cost.', solves: 'Supplier debts living in a drawer of receipts.', matters: 'Stock and average cost update, and nothing unpaid is forgotten.' },
+  { name: 'Books that write themselves.', owner: 'yahya', area: 'Built the accounting engine', can: 'Every sale becomes balanced entries, with VAT split out.', solves: 'Rebuilding the books from paper at month end.', matters: 'Journal, VAT, CPC and Bilan from data you already entered.' },
+  { name: 'Ask. Even with a photo.', owner: 'soufiane', area: 'Built the AI assistant', can: 'Chat with a business assistant, or show it a picture.', solves: 'Being stuck with a question and nobody to ask.', matters: 'A second pair of eyes, whenever you want it.' },
+  { name: 'Bring your team.', owner: 'ayoub', area: 'Built teams and permissions', can: 'Invite by email, give a role, and decide what it can view, create, edit or delete.', solves: 'One shared login, and no idea who did what.', matters: 'Every sale carries a name.' },
 ];
 
 const surface = 'rounded-[30px] bg-white text-slate-900 shadow-[0_60px_120px_-30px_rgba(80,72,228,.6)]';
@@ -110,10 +114,12 @@ function Drawer() {
   );
 }
 
+// sections and actions of the real permission matrix (permissions/enums); the switches are an example setup
+const SECTIONS = ['Caisse', 'Sales', 'Inventory', 'Expenses', 'Accounting'];
 const ROLES: Record<string, number[][]> = {
-  Cashier: [[1, 1, 0], [1, 1, 0], [1, 0, 0], [0, 0, 0]],
-  Manager: [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 0]],
-  Accountant: [[0, 0, 0], [1, 0, 0], [1, 0, 0], [1, 1, 1]],
+  Cashier: [[1, 1, 0, 0], [1, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+  Manager: [[1, 1, 1, 0], [1, 1, 1, 0], [1, 1, 1, 1], [1, 1, 0, 0], [1, 0, 0, 0]],
+  Accountant: [[0, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0], [1, 1, 1, 1], [1, 1, 1, 0]],
 };
 
 function Keys() {
@@ -123,13 +129,13 @@ function Keys() {
   const role = picked ?? names[phase];
   const [grid, setGrid] = useState(ROLES);
   return (
-    <div className={`${surface} h-full p-12`}>
+    <div className={`${surface} h-full px-12 py-10`}>
       <div className="flex gap-3 rounded-2xl bg-slate-100 p-2">
         {names.map((n) => <button key={n} onClick={() => setPicked(n)} className="relative flex-1 py-4 text-[24px] font-bold">{role === n && <motion.span layoutId="role" className="absolute inset-0 rounded-xl bg-indigo-600" />}<span className={`relative ${role === n ? 'text-white' : 'text-slate-500'}`}>{n}</span></button>)}
       </div>
-      <div className="mt-8 grid grid-cols-[1fr_repeat(3,130px)] items-center text-center text-[18px] font-bold uppercase tracking-widest text-slate-400"><span /><span>View</span><span>Create</span><span>Edit</span></div>
-      {['Caisse', 'Sales', 'Inventory', 'Expenses'].map((sec, r) => (
-        <div key={sec} className="grid grid-cols-[1fr_repeat(3,130px)] items-center border-b border-slate-100 py-[26px]">
+      <div className="mt-7 grid grid-cols-[1fr_repeat(4,112px)] items-center text-center text-[16px] font-bold uppercase tracking-widest text-slate-400"><span /><span>View</span><span>Create</span><span>Edit</span><span>Delete</span></div>
+      {SECTIONS.map((sec, r) => (
+        <div key={sec} className="grid grid-cols-[1fr_repeat(4,112px)] items-center border-b border-slate-100 py-[18px]">
           <span className="text-[30px] font-semibold">{sec}</span>
           {grid[role][r].map((on, c) => (
             <button key={c} aria-label={`${role} ${sec} permission ${c + 1}`} aria-pressed={!!on} onClick={() => { setPicked(role); setGrid((g) => ({ ...g, [role]: g[role].map((row, i) => row.map((v, j) => (i === r && j === c ? 1 - v : v))) })); }}
@@ -169,7 +175,74 @@ function Assistant() {
   );
 }
 
-const DEMOS = [Counter, Shelf, Drawer, Keys, Assistant];
+function Supplier() {
+  // weighted average cost, as purchases.service does: (34 × 45 + 40 × 47) / 74 = 46.08
+  const [phase] = useSequence(5, 900, 0, 900);
+  const [paid, setPaid] = useState<boolean | null>(null);
+  const isPaid = paid ?? phase >= 4;
+  const received = phase >= 1;
+  return (
+    <div className={`${surface} flex h-full flex-col p-11`}>
+      <div className="flex items-center justify-between">
+        <div className="text-[34px] font-bold">New purchase</div>
+        <motion.span key={String(isPaid)} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', bounce: 0.5 }} className={`rounded-full px-6 py-2 text-[21px] font-bold ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{isPaid ? 'Paid' : 'Pending'}</motion.span>
+      </div>
+      <div className="mt-6 flex items-center gap-4 rounded-2xl bg-slate-50 px-6 py-4">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-500 text-[19px] font-bold text-white">SA</span>
+        <div><div className="text-[24px] font-semibold">Souss Argan Co-op</div><div className="text-[18px] text-slate-500">Supplier</div></div>
+      </div>
+      <div className="mt-6 grid grid-cols-[1fr_90px_130px_170px] border-b border-slate-200 pb-3 text-[16px] font-bold uppercase tracking-wider text-slate-400"><span>Product</span><span className="text-right">Qty</span><span className="text-right">Unit cost</span><span className="text-right">Total</span></div>
+      <div className="grid grid-cols-[1fr_90px_130px_170px] py-4 text-[23px]"><span className="font-semibold">Argan Oil 100ml</span><span className="text-right">40</span><span className="text-right">47.00</span><span className="text-right font-bold">1,880.00</span></div>
+      <div className="mt-3 grid grid-cols-2 gap-5">
+        <div className="rounded-2xl border border-slate-200 p-6">
+          <div className="text-[18px] font-semibold text-slate-500">In stock</div>
+          <div className="mt-1 text-[56px] font-extrabold leading-none"><Count from={34} to={received ? 74 : 34} duration={1.2} /> <span className="text-[20px] text-slate-400">units</span></div>
+          <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-200"><motion.div className="h-full rounded-full bg-indigo-600" initial={{ width: '42%' }} animate={{ width: received ? '92%' : '42%' }} transition={{ duration: 1.2, ease: EASE }} /></div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 p-6">
+          <div className="text-[18px] font-semibold text-slate-500">Average cost</div>
+          <div className="mt-1 text-[56px] font-extrabold leading-none"><Count from={45} to={phase >= 2 ? 46.08 : 45} duration={1} decimals={2} /> <span className="text-[20px] text-slate-400">MAD</span></div>
+          <div className="mt-4 text-[18px] text-slate-500">was 45.00 before this order</div>
+        </div>
+      </div>
+      <button onClick={() => setPaid(!isPaid)} className={`mt-auto rounded-xl py-4 text-[22px] font-bold ${isPaid ? 'border border-slate-200 text-slate-600' : 'bg-indigo-600 text-white'}`}>{isPaid ? 'Mark as pending' : 'Mark as paid'}</button>
+    </div>
+  );
+}
+
+// accounting-trades.service: sale D 3421 / C 7111 / C 4455, then payment D 5161 / C 3421
+const ENTRIES: [string, string, string, string][] = [
+  ['Sale', '', '', ''], ['3421', 'Customers', '170.00', ''], ['7111', 'Sales of goods', '', '141.67'], ['4455', 'VAT charged', '', '28.33'],
+  ['Payment received', '', '', ''], ['5161', 'Cash', '170.00', ''], ['3421', 'Customers', '', '170.00'],
+];
+const REPORTS = ['Journal', 'General ledger', 'Trial balance', 'VAT', 'CPC', 'Bilan'];
+
+function Books() {
+  const [phase] = useSequence(ENTRIES.length + 3, 420, 0, 900);
+  return (
+    <div className={`${surface} flex h-full flex-col p-11`}>
+      <div className="flex items-center justify-between rounded-2xl bg-indigo-50 px-6 py-4">
+        <span className="text-[22px] font-semibold text-indigo-700">Sale ORD-1048 · Cash</span>
+        <span className="text-[26px] font-extrabold text-indigo-700">170.00 MAD <span className="text-[17px] font-semibold">incl. 20% VAT</span></span>
+      </div>
+      <div className="mt-6 grid grid-cols-[100px_1fr_140px_140px] border-b border-slate-200 pb-3 text-[16px] font-bold uppercase tracking-wider text-slate-400"><span>Account</span><span /><span className="text-right">Debit</span><span className="text-right">Credit</span></div>
+      {ENTRIES.map(([code, name, d, c], i) => (
+        <motion.div key={i} initial={false} animate={{ opacity: phase > i ? 1 : 0, x: phase > i ? 0 : -30 }} transition={{ duration: 0.45, ease: EASE }}
+          className={name ? 'grid grid-cols-[100px_1fr_140px_140px] border-b border-slate-100 py-[9px] text-[22px]' : 'pt-4 text-[15px] font-bold uppercase tracking-[.2em] text-indigo-500'}>
+          {name ? <><span className="tnum font-bold text-slate-500">{code}</span><span className={c ? 'pl-8' : ''}>{name}</span><span className="tnum text-right font-semibold">{d}</span><span className="tnum text-right font-semibold">{c}</span></> : code}
+        </motion.div>
+      ))}
+      <motion.div initial={false} animate={{ opacity: phase > ENTRIES.length ? 1 : 0, scale: phase > ENTRIES.length ? 1 : 0.9 }} className="mt-5 flex items-center justify-between rounded-2xl bg-emerald-50 px-6 py-3.5 text-[21px] font-bold text-emerald-700">
+        <span>✓ Balanced</span><span className="tnum">340.00 = 340.00</span>
+      </motion.div>
+      <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
+        {REPORTS.map((r, i) => <motion.span key={r} initial={false} animate={{ backgroundColor: phase > ENTRIES.length + 1 ? '#4f46e5' : '#f1f5f9', color: phase > ENTRIES.length + 1 ? '#ffffff' : '#94a3b8' }} transition={{ delay: phase > ENTRIES.length + 1 ? i * 0.12 : 0 }} className="rounded-full px-5 py-2 text-[18px] font-semibold">{r}</motion.span>)}
+      </div>
+    </div>
+  );
+}
+
+const DEMOS = [Counter, Shelf, Drawer, Supplier, Books, Assistant, Keys];
 
 export default function Features({ step }: SlideProps) {
   const f = FEATURES[step];
@@ -181,10 +254,11 @@ export default function Features({ step }: SlideProps) {
           initial={{ y: 200, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -200, opacity: 0 }} transition={{ duration: 1, ease: EASE }}>{step + 1}</motion.div>
       </AnimatePresence>
 
-      <div key={step} className="absolute left-[120px] top-[210px] w-[720px]">
-        <h2 className="display text-[88px]"><Reveal text={f.name} /></h2>
+      <SpeakerTag key={`o${step}`} id={f.owner} note={f.area} delay={0.1} className="left-[120px] top-[96px]" />
+      <div key={step} className="absolute left-[120px] top-[230px] w-[740px]">
+        <h2 className="display text-[80px]"><Reveal text={f.name} /></h2>
         {[['You can', f.can, 'text-lilac'], ['It solves', f.solves, 'text-alert'], ['Why it matters', f.matters, 'text-money']].map(([k, v, c], i) => (
-          <Fade key={k} delay={0.35 + i * 0.28} className="mt-10">
+          <Fade key={k} delay={0.35 + i * 0.28} className="mt-9">
             <div className={`text-[17px] font-bold uppercase tracking-[.3em] ${c}`}>{k}</div>
             <div className="mt-2 text-[32px] font-light leading-[1.35] text-white/90">{v}</div>
           </Fade>
@@ -198,7 +272,7 @@ export default function Features({ step }: SlideProps) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <Sample>{step === 4 ? 'Illustrative conversation' : 'Try it — interactive replica · sample data'}</Sample>
+      <Sample>{step === 5 ? 'Illustrative conversation' : step === 4 ? 'Replica · real account codes · sample sale' : 'Try it — interactive replica · sample data'}</Sample>
     </div>
   );
 }

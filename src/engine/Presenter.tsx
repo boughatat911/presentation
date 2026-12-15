@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { SLIDES } from '../deck';
+import { SLIDES, speakerAt } from '../deck';
+import { member } from '../team';
 import { DeckContext, useDeckApi } from './context';
 import { Stage } from './Stage';
 import type { Pos } from './useDeck';
@@ -15,6 +16,18 @@ export function Notes({ pos, size = 'text-[22px]' }: { pos: Pos; size?: string }
       {SLIDES[pos.slide].notes.map((n, i) => (
         <p key={i} ref={i === pos.step ? (el) => el?.scrollIntoView({ block: 'nearest' }) : undefined} className={`rounded-xl border-l-4 py-2 pl-4 leading-relaxed ${size} ${i === pos.step ? 'border-arrow bg-white/5 text-white' : 'border-transparent text-white/35'}`}>{n}</p>
       ))}
+    </div>
+  );
+}
+
+/** Who speaks now, and a reminder when the next click hands over to someone else. */
+function SpeakerLine({ pos, upcoming }: { pos: Pos; upcoming: Pos | null }) {
+  const now = member(speakerAt(pos.slide, pos.step));
+  const next = upcoming ? member(speakerAt(upcoming.slide, upcoming.step)) : null;
+  return (
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[17px]">
+      <span className="text-white/50">Speaking</span><b>{now.name}</b><span className="text-lilac">{now.role}</span>
+      {next && next.id !== now.id && <span className="ml-auto rounded-lg bg-arrow px-3 py-1 font-bold text-ink">Next click: hand over to {next.first}</span>}
     </div>
   );
 }
@@ -46,6 +59,7 @@ export function Presenter({ pos, prev, next, restart }: { pos: Pos; prev: () => 
           <button onClick={() => setRunning((r) => !r)} title="Start or pause the timer" className="tnum text-6xl font-bold">{clock(elapsed)}</button>
           <div className="text-right text-sm text-white/50">this slide ≈ {slide.seconds}s<br />aim to leave it by {clock(planned)} of {clock(TOTAL)}</div>
         </div>
+        <SpeakerLine pos={pos} upcoming={upcoming} />
         <div className="min-h-[200px] flex-1 overflow-auto pr-2"><Notes pos={pos} /></div>
         <div className="flex gap-3">
           <button onClick={prev} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/20 py-4"><ChevronLeft /> Back</button>

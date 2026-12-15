@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Banknote, BarChart3, Boxes, History, ReceiptText, ShoppingBag, WifiOff } from 'lucide-react';
+import { Banknote, BarChart3, Boxes, DatabaseBackup, Fingerprint, History, KeyRound, Lock, ReceiptText, ShieldCheck, ShoppingBag, Timer, UserCheck, WifiOff } from 'lucide-react';
 import type { SlideProps } from '../engine/context';
 import { EASE, Fade, Reveal, useSequence } from '../ui/kit';
 
@@ -49,35 +49,52 @@ function Once() {
   );
 }
 
-function Counter() {
-  const rows = [['Prices in MAD', 'Cash or TPE', 'Discounts', 'Refunds', 'Receipts'], ['Supplier orders', 'Pending payments', 'Low-stock levels', 'CSV & JSON', 'Bulk edits'], ['Cosmetics', 'Clothing', 'Electronics', 'Mini-markets', 'Instagram sellers']];
+// every line is in the repo: waf/ (HTTPS, OWASP CRS, 10 sign-ins a minute), users.service (bcrypt),
+// permissions.guard (403), config/vault.loader, docker-compose pg-backup (02:00, 7 days)
+const LAYERS = [
+  [Lock, 'HTTPS and a firewall', 'OWASP rules screen every request'],
+  [Timer, 'Sign-in attempts limited', '10 a minute from one address'],
+  [Fingerprint, 'Passwords hashed', 'bcrypt: never stored readable'],
+  [UserCheck, 'Permissions on the server', 'Not just hidden on screen'],
+  [KeyRound, 'Secrets in Vault', 'Keys never live in the code'],
+  [DatabaseBackup, 'Nightly backups', 'Kept for seven days'],
+] as const;
+
+function Shield() {
   return (
-    <div className="absolute inset-x-0 top-[380px]">
-      {rows.map((r, i) => (
-        <Fade key={i} delay={0.4 + i * 0.2}>
-          <div className="flex w-max whitespace-nowrap" style={{ animation: `marquee ${34 + i * 9}s linear infinite`, animationDirection: i % 2 ? 'reverse' : 'normal' }}>
-            {[...r, ...r, ...r, ...r].map((w, k) => <span key={k} className={`display py-4 pr-16 text-[96px] ${(k + i) % 3 === 0 ? 'gold-text' : (k + i) % 3 === 1 ? 'text-white' : 'text-white/20'}`}>{w} <span className="text-brand">·</span></span>)}
-          </div>
-        </Fade>
-      ))}
+    <div className="absolute inset-x-0 top-[330px] h-[640px]">
+      <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.3, bounce: 0.35 }}
+        className="absolute left-[810px] top-[120px] flex h-[300px] w-[300px] items-center justify-center rounded-full shadow-[0_0_140px_rgba(118,62,235,.75)]" style={{ background: 'linear-gradient(140deg,#5546e5,#763eeb)' }}>
+        <ShieldCheck size={130} strokeWidth={1.6} />
+      </motion.div>
+      {[0, 1, 2].map((i) => <motion.div key={i} className="absolute left-[960px] top-[270px] h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-lilac/40" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: [1, 2.2], opacity: [0.7, 0] }} transition={{ delay: 1 + i * 0.6, duration: 2.4, repeat: Infinity, repeatDelay: 0.6 }} />)}
+      {LAYERS.map(([Icon, t, s], i) => {
+        const left = i % 2 === 0, row = Math.floor(i / 2);
+        return (
+          <Fade key={t} delay={0.8 + i * 0.16} className={`absolute flex w-[560px] items-center gap-6 ${left ? 'flex-row-reverse text-right' : ''}`} style={{ left: left ? 130 : 1230, top: 40 + row * 190 }}>
+            <span className="flex h-[78px] w-[78px] shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-panel"><Icon size={36} className="text-lilac" /></span>
+            <span><span className="block text-[32px] font-bold leading-tight">{t}</span><span className="mt-1 block text-[22px] font-light text-mist">{s}</span></span>
+          </Fade>
+        );
+      })}
     </div>
   );
 }
 
 const CLAIMS = [
-  ['Everything agrees.', 'One sale moves your stock, your drawer and your history together.', OneSale],
+  ['Everything agrees.', 'One sale moves stock, drawer and history together, or not at all.', OneSale],
   ['Bad connection? No double sale.', 'If a payment reply gets lost, retry it safely. It is recorded once.', Once],
-  ['Made for your counter.', 'Built around how a small shop really trades.', Counter],
+  ['Locked by default.', 'Protection at every layer, switched on from day one.', Shield],
 ] as const;
 
-export default function Different({ step }: SlideProps) {
+export default function Trust({ step }: SlideProps) {
   const [title, sub, Visual] = CLAIMS[step];
   return (
     <div className="absolute inset-0 overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.div key={step} className="absolute inset-0" exit={{ opacity: 0, scale: 0.92, filter: 'blur(12px)' }} transition={{ duration: 0.4 }}>
           <div className="absolute inset-x-0 top-[100px] text-center">
-            <div className="eyebrow">Why you’ll remember it · {step + 1} of 3</div>
+            <div className="eyebrow">Built to be trusted · {step + 1} of 3</div>
             <h2 className="display mt-5 text-[88px]"><Reveal text={title} /></h2>
             <Fade delay={0.45}><div className="mt-3 text-[30px] font-light text-mist">{sub}</div></Fade>
           </div>
