@@ -11,13 +11,13 @@ imported or modified.
 | 1–3 | Opening, problem, what is missing | Yahya, Product Owner | A shop's evening: the drawer and the notebook disagree |
 | 4 | Introducing SellerFlow | Yahya | The logo lands (the app's own logo A) |
 | 5 | The solution | Yahya | Before and after, three moments of a shop day |
-| 6 | Who it is for | Yahya | The four roles, the shop types, the vision and the promise |
-| 7 | What SellerFlow does | Oussama, Project Manager | The rhythm of a shop: morning, all day, weekly, monthly |
-| 8 | Inside the product | Oussama | Tour of real screens |
-| 9 | A day with SellerFlow | Oussama | The main user journey (Salma, an example owner) |
-| 10 | The team | Oussama | Five builders, what each built, how the team shipped |
-| 11 | How it works | Soufiane, Tech Lead | Architecture, first as parts, then as benefits |
-| 12 | Proven tools | Soufiane | Each technology and why it matters to a shop |
+| 6 | What SellerFlow does | Oussama, Project Manager | The rhythm of a shop: morning, all day, weekly, monthly |
+| 7 | The team | Oussama | Five builders, what each built, how the team shipped |
+| 8 | How it works | Soufiane, Tech Lead | Architecture, first as parts, then as benefits |
+| 9 | Proven tools | Soufiane | Each technology and why it matters to a shop |
+| 10 | The landing page | Oussama | A dedicated look at the product’s front door |
+| 11 | A day with SellerFlow | Oussama | The main user journey (Salma, an example owner) |
+| 12 | Inside the product | Oussama | Current dashboard, caisse, inventory and purchases screens; sample data |
 | 13 | Built to be trusted | Soufiane | One transaction, retry-safe checkout, security layers |
 | 14 | Features, by their builders | Naoufal ×3, Oussama, Yahya, Soufiane, Ayoub | Seven interactive feature demos |
 | 15 | Employees | Ayoub | Invite by email (try it live), the 48-hour link, the new member joins |
@@ -132,6 +132,8 @@ Titles are the README's Team table: Yahya Product Owner, Oussama Project Manager
 Project, not Product, Manager), Soufiane Tech Lead, Naoufal and Ayoub Developer. What each person
 "built" is their README contribution list, checked against git on `origin/main`: accounting
 (`backend/src/expenses`) Yahya; purchases Oussama; AI and dashboard Soufiane; caisse and inventory
-Naoufal (login boughatat); users and permissions Ayoub. Team facts on slide 10: first commit
+Naoufal (login boughatat); users and permissions Ayoub. Team facts on slide 7: first commit
 23 Sep 2026, last merge 12 Dec 2026 (11 weeks); 83 pull requests, 73 merged; every member merged
 pull requests into `main`. Commit counts are deliberately not shown.
+
+The product tour (slide 12) screenshots are refreshed from `/Users/Apple/ft_transcendence` with `node scripts/capture-tour.mjs public/shots/tour` while its frontend runs on port 3000. API responses are mocked with sample data.

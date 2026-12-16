@@ -6,9 +6,8 @@ import S02 from './slides/S02Problem';
 import S03 from './slides/S03Missing';
 import S04 from './slides/S04Reveal';
 import S05 from './slides/S05BeforeAfter';
-import S06 from './slides/S06Audience';
 import S07 from './slides/S07Product';
-import S08 from './slides/S08Experience';
+import S08, { Landing } from './slides/S08Experience';
 import S09 from './slides/S09Journey';
 import S10 from './slides/S10Team';
 import S11 from './slides/S11Architecture';
@@ -65,24 +64,29 @@ export const SLIDES: Slide[] = [
   { title: 'The solution', Component: S05, enter: 'wipe', seconds: 35, speaker: 'yahya', bg: ['#0c0e1b', 'rgba(80,72,228,.22)', 'rgba(118,62,235,.14)'], notes: [
     'So what changes? Closing the day used to mean counting twice and giving up. With SellerFlow, the session already knows what should be in the drawer. You enter what you counted, and the difference is right there.',
     'Running low used to be something your customer discovered. Now every product has a minimum level, and the ones below it are flagged before the shelf is empty.',
-    'And “who sold what?” stops being an awkward conversation. Every sale and every refund sits in one history, with the name of the person who made it.',
+    'And “who sold what?” stops being an awkward conversation. Every sale and every refund sits in one history, with the name of the person who made it. [Handover] Oussama, our Project Manager, will show you what that looks like in practice.',
   ] },
-  { title: 'Who it is for', Component: S06, enter: 'rise', seconds: 45, speaker: 'yahya', bg: ['#0a0c18', 'rgba(245,158,43,.12)', 'rgba(80,72,228,.24)'], notes: [
-    'Who is it for? The people behind the counter. The owner, who needs the real numbers. The cashier, who needs a fast till. The manager, who keeps shelves and suppliers in order. And the accountant, who needs clean books. Those are the four roles inside SellerFlow. Cosmetics, clothing, electronics, mini-markets, Instagram sellers: any shop that sells from stock.',
-    'Our vision is a shop where the counter, the shelf and the books always agree. Our promise: sell, stock, buy and keep the books in one place. [Handover] Oussama, our Project Manager, will show you what that looks like in practice.',
-  ] },
-
   // ── Act II · Project Manager: the product and the team ──
   { title: 'What SellerFlow does', Component: S07, enter: 'slide', seconds: 40, speaker: 'oussama', bg: ['#0b0d1a', 'rgba(80,72,228,.26)', 'rgba(245,158,43,.10)'], notes: [
     'Thank you, Yahya. SellerFlow follows the rhythm of a shop. In the morning you open the caisse with your float. All day you sell, take cash or card, refund when needed, and the stock updates itself. Every week you order from suppliers and see what is still to be paid. And every month the books are already there: expenses, VAT and the financial statements.',
     'Around that rhythm: a team where each role sees only what it should, a dashboard that shows the day at a glance, an AI assistant, and an interface in English, French and Spanish.',
   ] },
-  { title: 'Inside the product', Component: S08, enter: 'rise', seconds: 40, speaker: 'oussama', bg: ['#0b0d1c', 'rgba(80,72,228,.30)', 'rgba(118,62,235,.18)'], notes: [
-    'Let’s walk in. These are real screens from the product, with sample data.',
-    'The owner’s day at a glance: revenue over time, best sellers, and what needs attention.',
-    'This is the counter, the caisse. Tap a product, and the sale builds itself on the right, in dirhams, ready to be paid.',
-    'The back room. How many products, what the stock is worth at purchase price, what is low and what is gone.',
-    'And the suppliers: what you ordered, what you have paid, and what is still pending.',
+  { title: 'The team', Component: S10, enter: 'zoom', seconds: 45, speaker: 'oussama', bg: ['#090b17', 'rgba(118,62,235,.22)', 'rgba(20,184,166,.10)'], notes: [
+    'Five people built SellerFlow. Yahya, our Product Owner, owns the vision, and built the accounting engine and the security layer. I coordinate the project, and built purchases and suppliers, settings, help, the three languages, health checks and backups. Soufiane, our Tech Lead, makes the technical decisions, and built the AI assistant and the dashboard. Naoufal built the heart of the counter: the caisse, sales and refunds, and the inventory. Ayoub built how people get in: sign-in, invitations, employees and permissions.',
+    'We built it in eleven weeks. Everyone worked on their own branch, and everything reached the product through pull requests: eighty-three opened, seventy-three merged, by all five of us. [Handover] Soufiane, our Tech Lead, will show you what holds it together.',
+  ] },
+  // ── Act III · Tech Lead: technology and architecture ──
+  { title: 'How it works', Component: S11, enter: 'fade', seconds: 40, speaker: 'soufiane', bg: ['#090c18', 'rgba(80,72,228,.20)', 'rgba(20,184,166,.10)'], notes: [
+    'Thanks, Oussama. Here is SellerFlow from above. Your browser talks to one secure gateway, over HTTPS. Behind it: the web app you see, built with Next.js, and the server that applies the business rules, built with NestJS. Every record lives in PostgreSQL, and secrets live in Vault. A few trusted services plug in: Groq for the AI, Google sign-in, email for invitations and resets, and image storage for profile pictures. The whole stack starts with one command.',
+    'Now the same picture, in what it does for you. The gateway filters attacks before they reach the app. The server checks your role on every request. The database saves a sale whole, or not at all. And a backup is taken every night.',
+  ] },
+  { title: 'Proven tools', Component: S12, enter: 'zoom', seconds: 35, speaker: 'soufiane', bg: ['#0a0b18', 'rgba(118,62,235,.22)', 'rgba(80,72,228,.14)'], notes: [
+    'We chose well-known, proven tools, each for a practical reason. Next.js and React for quick, clear screens on any device. NestJS and TypeScript so every area of the shop is its own guarded module. PostgreSQL for transactions you can trust with money. Docker so it runs the same everywhere. Vault and a firewall with the OWASP rules to keep secrets and attackers out. And Groq for fast, streamed AI answers. [Handover] Oussama, take us inside the product.',
+  ] },
+
+  // ── Product walkthrough · Project Manager ──
+  { title: 'The landing page', Component: Landing, enter: 'rise', seconds: 15, speaker: 'oussama', bg: ['#0b0d1c', 'rgba(80,72,228,.30)', 'rgba(118,62,235,.18)'], notes: [
+    'Let’s walk in. This is the SellerFlow landing page: the front door to the product, where a shop owner discovers SellerFlow and starts their journey.',
   ] },
   { title: 'A day with SellerFlow', Component: S09, enter: 'slide', seconds: 45, speaker: 'oussama', bg: ['#0a0d19', 'rgba(245,158,43,.14)', 'rgba(80,72,228,.22)'], notes: [
     'Here is the main journey. Picture Salma, our example: a small cosmetics shop, and no patience for complicated software. She signs up.',
@@ -92,19 +96,13 @@ export const SLIDES: Slide[] = [
     'In the morning she opens the drawer with five hundred dirhams, and starts selling.',
     'And in the evening, the numbers agree. She turns off the lights and goes home on time.',
   ] },
-  { title: 'The team', Component: S10, enter: 'zoom', seconds: 45, speaker: 'oussama', bg: ['#090b17', 'rgba(118,62,235,.22)', 'rgba(20,184,166,.10)'], notes: [
-    'Five people built SellerFlow. Yahya, our Product Owner, owns the vision, and built the accounting engine and the security layer. I coordinate the project, and built purchases and suppliers, settings, help, the three languages, health checks and backups. Soufiane, our Tech Lead, makes the technical decisions, and built the AI assistant and the dashboard. Naoufal built the heart of the counter: the caisse, sales and refunds, and the inventory. Ayoub built how people get in: sign-in, invitations, employees and permissions.',
-    'We built it in eleven weeks. Everyone worked on their own branch, and everything reached the product through pull requests: eighty-three opened, seventy-three merged, by all five of us. [Handover] Soufiane, our Tech Lead, will show you what holds it together.',
+  { title: 'Inside the product', Component: S08, enter: 'rise', seconds: 40, speaker: 'oussama', bg: ['#0b0d1c', 'rgba(80,72,228,.30)', 'rgba(118,62,235,.18)'], notes: [
+    'The owner’s day at a glance: revenue and profit trends, expenses, best-selling products and low-stock alerts. Switch the chart between area, line and bars, or export the trend data as CSV. These screens use sample data.',
+    'This is the caisse. Open a session with the starting cash, add products to the sale, then take payment. If confirmation is interrupted, the screen offers payment recovery. At closing, compare the expected cash with what you counted and see the difference.',
+    'The back room: product counts, stock value, low stock and out-of-stock items. Import or export the catalog as CSV or JSON, update selected products in bulk, and inspect stock movements.',
+    'And purchases: create purchase records, filter by supplier, see paid and pending amounts, compare purchases with sales, and review your top suppliers. [Handover] Soufiane will explain how we keep those operations dependable.',
   ] },
 
-  // ── Act III · Tech Lead: technology and architecture ──
-  { title: 'How it works', Component: S11, enter: 'fade', seconds: 40, speaker: 'soufiane', bg: ['#090c18', 'rgba(80,72,228,.20)', 'rgba(20,184,166,.10)'], notes: [
-    'Thanks, Oussama. Here is SellerFlow from above. Your browser talks to one secure gateway, over HTTPS. Behind it: the web app you see, built with Next.js, and the server that applies the business rules, built with NestJS. Every record lives in PostgreSQL, and secrets live in Vault. A few trusted services plug in: Groq for the AI, Google sign-in, email for invitations and resets, and image storage for profile pictures. The whole stack starts with one command.',
-    'Now the same picture, in what it does for you. The gateway filters attacks before they reach the app. The server checks your role on every request. The database saves a sale whole, or not at all. And a backup is taken every night.',
-  ] },
-  { title: 'Proven tools', Component: S12, enter: 'zoom', seconds: 35, speaker: 'soufiane', bg: ['#0a0b18', 'rgba(118,62,235,.22)', 'rgba(80,72,228,.14)'], notes: [
-    'We chose well-known, proven tools, each for a practical reason. Next.js and React for quick, clear screens on any device. NestJS and TypeScript so every area of the shop is its own guarded module. PostgreSQL for transactions you can trust with money. Docker so it runs the same everywhere. Vault and a firewall with the OWASP rules to keep secrets and attackers out. And Groq for fast, streamed AI answers.',
-  ] },
   { title: 'Built to be trusted', Component: S13, enter: 'iris', seconds: 45, speaker: 'soufiane', bg: ['#0b0b1d', 'rgba(118,62,235,.28)', 'rgba(245,158,43,.10)'], notes: [
     'Three things make it dependable. One: everything agrees. A sale updates stock, cash and history in one database transaction: if any part fails, nothing is saved. And two cashiers can never sell the same last unit, because the product is locked while it is sold.',
     'Two: real shops have bad connections. Every checkout carries a unique request number. If the reply gets lost and you press again, SellerFlow recognises it and records the sale once. Not twice.',
@@ -117,7 +115,7 @@ export const SLIDES: Slide[] = [
     'Stock keeps itself. Every sale takes units off the shelf. Cross the minimum and it is flagged. A full refund puts the units back. [Press “Sell one”.]',
     'Close with proof. Open the session with your float, close it with what you counted, and the difference is right there. [Drag the slider until it matches.] Oussama, the suppliers.',
     'Restocking. Record what you bought, from whom and at what cost. The units go straight into stock, the average cost is updated, and the order stays pending until you mark it paid. [Press “Mark as paid”.] Yahya, the books.',
-    'Books that write themselves. Every sale becomes balanced entries in the Moroccan chart of accounts: customers, sales and VAT. From there you get the journal, the VAT position, the income statement and the balance sheet, from data the shop already enters. It supports your accountant; it does not replace official filing. Ayoub, the team.',
+    'Books that write themselves. Every sale becomes balanced entries in the Moroccan chart of accounts: customers, sales and VAT. From there you get the journal, the VAT position, the income statement and the balance sheet, from data the shop already enters. It supports your accountant; it does not replace official filing. Soufiane, the AI assistant.',
     'And when you have a question, ask. The assistant answers as it types, keeps your conversations, and you can show it a photo of a shelf or a product to get observations and tags. Today it answers from what you tell it; reading your own shop data is on our roadmap. Ayoub, the team.',
     'Bring your team. Give each role exactly the access it needs: view, create, edit or delete, section by section. The server enforces it, not just the screen, and every sale carries a name. [Flip a switch.] And getting someone in takes seconds. Let me show you.',
   ] },

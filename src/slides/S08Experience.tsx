@@ -4,18 +4,22 @@ import { useDeckApi, type SlideProps } from '../engine/context';
 import { EASE, Fade, Sample, useSequence } from '../ui/kit';
 
 // fx/fy: the point of the screenshot (0..1) the camera flies to; z: how close
+const LANDING = { shot: 'landing', url: 'sellerflow', fx: 0.5, fy: 0.5, z: 1, title: 'Step inside.', text: 'One front door for the whole shop.' };
 const TOUR = [
-  { shot: 'landing', url: 'sellerflow', fx: 0.5, fy: 0.5, z: 1, title: 'Step inside.', text: 'One front door for the whole shop.' },
-  { shot: 'dashboard', url: 'sellerflow/dashboard', fx: 0.585, fy: 0.5, z: 1.22, title: 'Your day, at a glance.', text: 'Revenue rising, best sellers and low stock on one screen.' },
-  { shot: 'caisse', url: 'sellerflow/caisse', fx: 0.84, fy: 0.62, z: 1.75, title: 'The counter.', text: 'Tap products. The sale builds itself.' },
-  { shot: 'inventory', url: 'sellerflow/inventory', fx: 0.585, fy: 0.34, z: 1.22, title: 'The back room.', text: 'What you own, what it’s worth, what is running out.' },
-  { shot: 'purchases', url: 'sellerflow/purchases', fx: 0.585, fy: 0.42, z: 1.22, title: 'The suppliers.', text: 'See who is paid, and who is still waiting.' },
+  { shot: 'tour/dashboard', url: 'sellerflow/dashboard', fx: 0.585, fy: 0.5, z: 1.22, title: 'Your day, at a glance.', text: 'Revenue, profit, expenses and low stock. Export the trends.' },
+  { shot: 'tour/caisse', url: 'sellerflow/caisse', fx: 0.84, fy: 0.62, z: 1.75, title: 'The counter.', text: 'Build a sale, take payment, reconcile the drawer.' },
+  { shot: 'tour/inventory', url: 'sellerflow/inventory', fx: 0.585, fy: 0.34, z: 1.22, title: 'The back room.', text: 'Track stock, import or export products, and edit in bulk.' },
+  { shot: 'tour/purchases', url: 'sellerflow/purchases', fx: 0.585, fy: 0.42, z: 1.22, title: 'The suppliers.', text: 'Track purchases, payment status and your top suppliers.' },
 ];
 const W = 1500, VH = (W * 900) / 1440;
 
-export default function Experience({ step }: SlideProps) {
+export function Landing() {
+  return <Experience step={0} landing />;
+}
+
+export default function Experience({ step, landing = false }: SlideProps & { landing?: boolean }) {
   const { reduced } = useDeckApi();
-  const t = TOUR[step];
+  const t = landing ? LANDING : TOUR[step];
   const [phase] = useSequence(2, 0, step, 1500);
   const z = phase ? t.z : 1;
   const clamp = (v: number, size: number) => Math.min(0, Math.max(size - size * z, size / 2 - v * size * z));
@@ -44,7 +48,7 @@ export default function Experience({ step }: SlideProps) {
       </motion.div>
 
       <AnimatePresence mode="wait">
-        <motion.div key={step} className={`absolute bottom-[60px] max-w-[1000px] rounded-[26px] border border-white/10 bg-ink/92 px-12 py-8 shadow-2xl ${step === 2 ? 'left-[80px]' : 'right-[80px]'}`}
+        <motion.div key={step} className={`absolute bottom-[60px] max-w-[1000px] rounded-[26px] border border-white/10 bg-ink/92 px-12 py-8 shadow-2xl ${!landing && step === 1 ? 'left-[80px]' : 'right-[80px]'}`}
           initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} transition={{ duration: 0.55, ease: EASE, delay: 0.35 }}>
           <div className="display text-[60px]">{t.title}</div>
           <Fade delay={0.65} y={10}><div className="mt-2 text-[28px] text-mist">{t.text}</div></Fade>
