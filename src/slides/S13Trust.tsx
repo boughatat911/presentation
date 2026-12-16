@@ -53,8 +53,8 @@ function Once() {
 // permissions.guard (403), config/vault.loader, docker-compose pg-backup (02:00, 7 days)
 
 const CLAIMS = [
+  ['Bad connection? No double sale.', 'If a payment reply gets lost, retry it safely. The sale is recorded once.', Once],
   ['Everything agrees.', 'One sale moves stock, drawer and history together, or not at all.', OneSale],
-  ['Bad connection? No double sale.', 'If a payment reply gets lost, retry it safely. It is recorded once.', Once],
 ] as const;
 
 export default function Trust({ step }: SlideProps) {

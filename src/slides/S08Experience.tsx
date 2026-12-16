@@ -6,10 +6,9 @@ import { EASE, Fade, Sample, useSequence } from '../ui/kit';
 // fx/fy: the point of the screenshot (0..1) the camera flies to; z: how close
 const LANDING = { shot: 'landing', url: 'sellerflow', fx: 0.5, fy: 0.5, z: 1, title: 'Step inside.', text: 'One front door for the whole shop.' };
 const TOUR = [
-  { shot: 'tour/dashboard', url: 'sellerflow/dashboard', fx: 0.585, fy: 0.5, z: 1.22, title: 'Your day, at a glance.', text: 'Revenue, profit, expenses and low stock. Export the trends.' },
-  { shot: 'tour/caisse', url: 'sellerflow/caisse', fx: 0.84, fy: 0.62, z: 1.75, title: 'The counter.', text: 'Build a sale, take payment, reconcile the drawer.' },
   { shot: 'tour/inventory', url: 'sellerflow/inventory', fx: 0.585, fy: 0.34, z: 1.22, title: 'The back room.', text: 'Track stock, import or export products, and edit in bulk.' },
-  { shot: 'tour/purchases', url: 'sellerflow/purchases', fx: 0.585, fy: 0.42, z: 1.22, title: 'The suppliers.', text: 'Track purchases, payment status and your top suppliers.' },
+  { shot: 'tour/caisse', url: 'sellerflow/caisse', fx: 0.84, fy: 0.62, z: 1.75, title: 'The counter.', text: 'Build a sale, take payment, reconcile the drawer.' },
+  { shot: 'tour/purchases', url: 'sellerflow/purchases', fx: 0.585, fy: 0.42, z: 1.22, title: 'Restock with a record.', text: 'Log what you bought, from whom and at what cost. Stock and average cost update, and unpaid orders stay visible.' },
 ];
 const W = 1500, VH = (W * 900) / 1440;
 

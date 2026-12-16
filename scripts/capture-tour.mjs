@@ -15,6 +15,7 @@ const days=[...Array(7)].map((_,i)=>({date:new Date(Date.now()-(6-i)*864e5).toIS
 const purchases=[['Atlas Cosmetics','AC',12,3200,'Paid'],['Souss Argan Co-op','SA',40,5400,'Pending'],['Medina Packaging','MP',200,900,'Paid'],['Fès Fragrances','FF',18,2100,'Paid']].map((p,i)=>({id:`PO-20${i+1}`,dbId:i+1,supplier:p[0],initials:p[1],date:new Date(Date.now()-i*2*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),items:p[2],total:p[3],status:p[4],currency:'MAD'}));
 function api(path){
  if(path.includes('current-user'))return user;
+ if(path.startsWith('/recent-activities'))return [{id:1,user:{id:1,FullName:'Salma Benali'},type:'demo',description:'Completed sale ORD-1048 · 230 MAD',created_at:new Date(Date.now()-120000).toISOString()},{id:2,user:{id:2,FullName:'Anas Raji'},type:'demo',description:'Opened the caisse with 500 MAD',created_at:new Date(Date.now()-1800000).toISOString()},{id:3,user:{id:1,FullName:'Salma Benali'},type:'demo',description:'Recorded a utilities expense · 350 MAD',created_at:new Date(Date.now()-3600000).toISOString()}];
  if(path.startsWith('/dashboard/recent-sales'))return orders.map(o=>({id:o.dbId,orderNumber:o.id,customerName:o.customer,date:o.date,total:o.total,status:o.status,paymentMethod:o.payment}));
  if(path.startsWith('/dashboard'))return {value:'week',salesTransactions:62,expensesOverview:{totalExpenses:1250,paidExpenses:1000,unpaidExpenses:250,expenseCount:5},expensesByCategory:[{categoryName:'Rent',amount:900,count:1},{categoryName:'Utilities',amount:350,count:4}],sales:{totalSales:'10380.00'},lowStock:{total:3,array:products.filter(p=>p.stock_quantity<p.minimum_stock)},totalProfit:{profit:'5170'},profitchart:days,totalProducts:8,bestSellingProducts:[[1,'Argan Oil 100ml',42],[2,'Black Soap',31],[4,'Ghassoul Clay',22],[5,'Shea Body Butter',14]].map(a=>({productId:a[0],productName:a[1],quantitySold:a[2],revenue:0}))};
  if(path.startsWith('/caisse/sessions/active'))return {id:12,opening_balance:'500.00',expected_balance:'1845.00',is_active:true,closing_balance:null,difference:null};
@@ -48,12 +49,18 @@ await ctx.route(u=>['5000','5001'].includes(u.port)||u.pathname.startsWith('/api
 });
 const page=await ctx.newPage();
 page.on('pageerror',e=>console.log('PAGE ERROR',e.message));
-for(const name of ['dashboard','caisse','inventory','purchases']){
+for(const name of (process.argv.includes('--dashboard-only') ? ['dashboard'] : ['dashboard','caisse','inventory','purchases'])){
  await page.goto('http://localhost:3000/'+name,{waitUntil:'networkidle'});await page.waitForTimeout(1800);
  if(name==='caisse'){for(const p of ['Argan Oil 100ml','Black Soap','Ghassoul Clay']){await page.getByRole('button',{name:new RegExp('^Add.*'+p)}).click()}await page.waitForTimeout(500)}
 
  await page.addStyleTag({content:'nextjs-portal { display: none !important; }'});
  await page.screenshot({path:`${out}/${name}.png`});
+ if(name==='dashboard'){
+  for(const [heading, file] of [['Low Stock','dashboard-stock'],['Recent Activity','dashboard-activity'],['Expenses Overview','dashboard-expenses']]){
+   const panel=page.locator('section').filter({has:page.getByRole('heading',{name:heading,exact:true})});
+   await panel.screenshot({path:`${out}/${file}.png`});
+  }
+ }
  console.log('shot',name);
 }
 await browser.close();

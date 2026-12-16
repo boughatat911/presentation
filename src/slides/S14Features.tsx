@@ -1,6 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Banknote, Check, CreditCard, Minus, Paperclip, Plus, RotateCcw, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import Dashboard from './S15Dashboard';
+import Trust from './S13Trust';
+import Employees from './S15Employees';
 import type { SlideProps } from '../engine/context';
 import type { Member } from '../team';
 import { Count, EASE, Fade, Reveal, Sample, SpeakerTag, useSequence } from '../ui/kit';
@@ -245,14 +248,26 @@ function Books() {
 const DEMOS = [Counter, Shelf, Drawer, Supplier, Books, Assistant, Keys];
 
 export default function Features({ step }: SlideProps) {
-  const f = FEATURES[step];
-  const Demo = DEMOS[step];
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 overflow-hidden">
       <AnimatePresence>
-        <motion.div key={`n${step}`} className="pointer-events-none absolute -left-[20px] -top-[60px] text-[620px] font-black italic leading-none text-transparent" style={{ WebkitTextStroke: '2px rgba(169,152,250,.16)' }}
+        <motion.div key={`n${step}`} aria-hidden className="pointer-events-none absolute -left-[20px] -top-[60px] text-[620px] font-black italic leading-none text-transparent" style={{ WebkitTextStroke: '2px rgba(169,152,250,.16)' }}
           initial={{ y: 200, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -200, opacity: 0 }} transition={{ duration: 1, ease: EASE }}>{step + 1}</motion.div>
       </AnimatePresence>
+      {step >= 13 ? <Employees step={step - 13} /> : (step === 1 || step === 3) ? (
+        <><Trust step={step === 1 ? 0 : 1} /><SpeakerTag id="naoufal" note="Reliable checkout" /></>
+      ) : step >= 6 && step <= 10 ? <Dashboard step={step - 6} /> : <FeatureBody step={step >= 5 ? step - 1 : step >= 2 ? step - 1 : step} />}
+    </div>
+  );
+}
+
+function FeatureBody({ step }: SlideProps) {
+  const featureStep = step >= 10 ? step - 5 : step;
+  const f = FEATURES[featureStep];
+  const Demo = DEMOS[featureStep];
+  return (
+    <div className="absolute inset-0">
+
 
       <SpeakerTag key={`o${step}`} id={f.owner} note={f.area} delay={0.1} className="left-[120px] top-[96px]" />
       <div key={step} className="absolute left-[120px] top-[230px] w-[740px]">
@@ -272,7 +287,7 @@ export default function Features({ step }: SlideProps) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <Sample>{step === 5 ? 'Illustrative conversation' : step === 4 ? 'Replica · real account codes · sample sale' : 'Try it — interactive replica · sample data'}</Sample>
+      <Sample>{featureStep === 5 ? 'Illustrative conversation' : featureStep === 4 ? 'Replica · real account codes · sample sale' : 'Try it — interactive replica · sample data'}</Sample>
     </div>
   );
 }

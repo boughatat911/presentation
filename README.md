@@ -17,13 +17,10 @@ imported or modified.
 | 9 | Proven tools | Soufiane | Each technology and why it matters to a shop |
 | 10 | The landing page | Oussama | A dedicated look at the product’s front door |
 | 11 | A day with SellerFlow | Oussama | The main user journey (Salma, an example owner) |
-| 12 | Inside the product | Oussama | Current dashboard, caisse, inventory and purchases screens; sample data |
-| 13 | Built to be trusted | Soufiane | One transaction, retry-safe checkout, security layers |
-| 14 | Features, by their builders | Naoufal ×3, Oussama, Yahya, Soufiane, Ayoub | Seven interactive feature demos |
-| 15 | Employees | Ayoub | Invite by email (try it live), the 48-hour link, the new member joins |
-| 16 | Live demo | Naoufal | The real app |
-| 17 | What you get back | Yahya | Value per role, and the 155 dirhams resolved |
-| 18 | The vision | Yahya | Belief, roadmap, call to action, thank you |
+| 12 | Inside the product | Oussama | Current inventory, caisse and purchases screens; sample data |
+| 13 | Features, by their builders | Naoufal | The real app |
+| 14 | What you get back | Yahya | Value per role, and the 155 dirhams resolved |
+| 15 | The vision | Yahya | Belief, roadmap, call to action, thank you |
 
 Speaker notes include the handover sentence at the end of each part. The presenter window (P)
 shows who is speaking and warns one click before a handover.

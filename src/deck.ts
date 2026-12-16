@@ -13,10 +13,7 @@ import S09 from './slides/S09Journey';
 import S10 from './slides/S10Team';
 import S11 from './slides/S11Architecture';
 import S12 from './slides/S12Stack';
-import S13 from './slides/S13Trust';
 import S14 from './slides/S14Features';
-import S15 from './slides/S15Employees';
-import S16 from './slides/S16Demo';
 import S17 from './slides/S17Value';
 import S18 from './slides/S18Closing';
 
@@ -89,44 +86,37 @@ export const SLIDES: Slide[] = [
   { title: 'The landing page', Component: Landing, enter: 'rise', seconds: 15, speaker: 'oussama', bg: ['#0b0d1c', 'rgba(80,72,228,.30)', 'rgba(118,62,235,.18)'], notes: [
     'Let’s walk in. This is the SellerFlow landing page: the front door to the product, where a shop owner discovers SellerFlow and starts their journey.',
   ] },
-  { title: 'A day with SellerFlow', Component: S09, enter: 'slide', seconds: 45, speaker: 'oussama', bg: ['#0a0d19', 'rgba(245,158,43,.14)', 'rgba(80,72,228,.22)'], notes: [
+  { title: 'A day with SellerFlow', Component: S09, enter: 'slide', seconds: 25, speaker: 'oussama', bg: ['#0a0d19', 'rgba(245,158,43,.14)', 'rgba(80,72,228,.22)'], notes: [
     'Here is the main journey. Picture Salma, our example: a small cosmetics shop, and no patience for complicated software. She signs up.',
     'She names her business, and gets her own private workspace.',
-    'She doesn’t type her catalog again. She imports it from a CSV or JSON file, and sees a preview before anything is saved.',
     'She invites her team by email: a cashier, a manager, an accountant, each with their own account and role.',
-    'In the morning she opens the drawer with five hundred dirhams, and starts selling.',
-    'And in the evening, the numbers agree. She turns off the lights and goes home on time.',
   ] },
   { title: 'Inside the product', Component: S08, enter: 'rise', seconds: 40, speaker: 'oussama', bg: ['#0b0d1c', 'rgba(80,72,228,.30)', 'rgba(118,62,235,.18)'], notes: [
-    'The owner’s day at a glance: revenue and profit trends, expenses, best-selling products and low-stock alerts. Switch the chart between area, line and bars, or export the trend data as CSV. These screens use sample data.',
-    'This is the caisse. Open a session with the starting cash, add products to the sale, then take payment. If confirmation is interrupted, the screen offers payment recovery. At closing, compare the expected cash with what you counted and see the difference.',
     'The back room: product counts, stock value, low stock and out-of-stock items. Import or export the catalog as CSV or JSON, update selected products in bulk, and inspect stock movements.',
-    'And purchases: create purchase records, filter by supplier, see paid and pending amounts, compare purchases with sales, and review your top suppliers. [Handover] Soufiane will explain how we keep those operations dependable.',
+    'This is the caisse. Open a session with the starting cash, add products to the sale, then take payment. If confirmation is interrupted, the screen offers payment recovery. At closing, compare the expected cash with what you counted and see the difference.',
+    'And purchases: create purchase records, filter by supplier, see paid and pending amounts, compare purchases with sales, and review your top suppliers. [Handover] Yahya, bring us back to what the shop owner gets back.',
   ] },
-
-  { title: 'Built to be trusted', Component: S13, enter: 'iris', seconds: 45, speaker: 'soufiane', bg: ['#0b0b1d', 'rgba(118,62,235,.28)', 'rgba(245,158,43,.10)'], notes: [
-    'Two things make it dependable. One: everything agrees. A sale updates stock, cash and history in one database transaction: if any part fails, nothing is saved. And two cashiers can never sell the same last unit, because the product is locked while it is sold.',
-    'Two: real shops have bad connections. Every checkout carries a unique request number. If the reply gets lost and you press again, SellerFlow recognises it and records the sale once. Not twice. [Handover] Now the people who built each feature will show it to you, starting with Naoufal at the counter.',
-  ] },
-
-  // ── Act IV · Feature owners: the product showcase ──
-  { title: 'Features, by their builders', Component: S14, enter: 'zoom', seconds: 130, speaker: ['naoufal', 'naoufal', 'naoufal', 'oussama', 'yahya', 'soufiane', 'ayoub'], bg: ['#0d0f20', 'rgba(118,62,235,.24)', 'rgba(63,217,52,.07)'], notes: [
-    'Thanks, Soufiane. First: ring it up. Tap the products, add a discount, choose cash or the card terminal, and the change is worked out for you. [Tap a product yourself.]',
+  { title: 'Features, by their builders', Component: S14, enter: 'zoom', seconds: 255, speaker: ['naoufal', 'naoufal', 'naoufal', 'oussama', 'yahya', 'soufiane', 'soufiane', 'soufiane', 'soufiane', 'soufiane', 'soufiane', 'ayoub', 'ayoub', 'ayoub', 'ayoub'], bg: ['#0d0f20', 'rgba(118,62,235,.24)', 'rgba(63,217,52,.07)'], notes: [
+    'Thanks, Oussama. First: ring it up. Tap the products, add a discount, choose cash or the card terminal, and the change is worked out for you. [Tap a product yourself.]',
+    'Real shops have bad connections. Every checkout carries a unique request number. If the reply gets lost and you press again, SellerFlow recognises it and records the sale once. Not twice.',
     'Stock keeps itself. Every sale takes units off the shelf. Cross the minimum and it is flagged. A full refund puts the units back. [Press “Sell one”.]',
-    'Close with proof. Open the session with your float, close it with what you counted, and the difference is right there. [Drag the slider until it matches.] Oussama, the suppliers.',
-    'Restocking. Record what you bought, from whom and at what cost. The units go straight into stock, the average cost is updated, and the order stays pending until you mark it paid. [Press “Mark as paid”.] Yahya, the books.',
-    'Books that write themselves. Every sale becomes balanced entries in the Moroccan chart of accounts: customers, sales and VAT. From there you get the journal, the VAT position, the income statement and the balance sheet, from data the shop already enters. It supports your accountant; it does not replace official filing. Soufiane, the AI assistant.',
-    'And when you have a question, ask. The assistant answers as it types, keeps your conversations, and you can show it a photo of a shelf or a product to get observations and tags. Today it answers from what you tell it; reading your own shop data is on our roadmap. Ayoub, the team.',
+    'Close with proof. Open the session with your float, close it with what you counted, and the difference is right there. [Drag the slider until it matches.] Here is how we keep those sales dependable.',
+    'Books that write themselves. Every sale becomes balanced entries in the Moroccan chart of accounts: customers, sales and VAT. From there you get the journal, the VAT position, the income statement and the balance sheet, from data the shop already enters. It supports your accountant; it does not replace official filing. Soufiane, the dashboard and AI assistant.',
+    'I built the dashboard to give the owner one place to understand the business. Revenue, gross profit and sales transactions show how the shop is doing. These are sample numbers for a seven-day period.',
+    'This is the original dashboard from the product. The chart makes the trend visible. Its controls let you switch between revenue and profit, choose a time range, change the chart style, and export the trend data as CSV. [Point to the chart controls and Export CSV.]',
+    'Low Stock shows the products below their minimum level. Each row compares the quantity left with its threshold, so the owner can see what needs restocking. These are the original product screens with sample data.',
+    'Recent Activity shows the person behind each action and how long ago it happened. Refresh the list or use Show more to open the full activity history. It helps the owner follow what is happening across the team.',
+    'Expenses Overview separates the total, paid and unpaid amounts, counts expense transactions, and breaks spending down by category. The owner can see what has been paid and what still needs attention. And when you need another perspective, there is the AI assistant.',
+    'And when you have a question, ask. The assistant answers as it types, keeps your conversations, and you can show it a photo of a shelf or a product to get observations and tags. Today it answers from what you tell it; reading your own shop data is on our roadmap. [Handover] Ayoub, show us the team permissions.',
     'Bring your team. Give each role exactly the access it needs: view, create, edit or delete, section by section. The server enforces it, not just the screen, and every sale carries a name. [Flip a switch.] And getting someone in takes seconds. Let me show you.',
-  ] },
-  { title: 'Employees', Component: S15, enter: 'slide', seconds: 50, speaker: 'ayoub', bg: ['#0a0c1a', 'rgba(80,72,228,.28)', 'rgba(236,72,153,.10)'], notes: [
     'Adding someone to your shop: open Employees, press Invite, type their email and pick a role: manager, cashier or accountant. Send. That is it. [Type an email yourself and pick a role, or let it play.]',
     'SellerFlow emails them an invitation. The link is valid for forty-eight hours. They choose their own name and password, so nobody shares a login, and nobody knows anyone else’s password.',
     'And they are in: in the team list, with their role, and you can see who is online. The activity feed records that they joined, and from now on everything they do carries their name. [Handover] Naoufal, show them the real thing.',
   ] },
-  { title: 'Live demo', Component: S16, enter: 'zoom', seconds: 75, speaker: 'naoufal', bg: ['#080a16', 'rgba(80,72,228,.30)', 'rgba(118,62,235,.20)'], notes: [
-    'Enough talking. Let me show you. [Launch. Open a caisse session, ring up two products, take cash, open Sales, refund the order, then close the session with the counted amount.] [Back to the slides:] Yahya.',
-  ] },
+
+
+
+
 
   // ── Act V · Product Owner: customer value and closing ──
   { title: 'What you get back', Component: S17, enter: 'slide', seconds: 40, speaker: 'yahya', bg: ['#0a0b17', 'rgba(245,158,43,.14)', 'rgba(80,72,228,.22)'], notes: [
