@@ -14,6 +14,7 @@ import S10 from './slides/S10Team';
 import S11 from './slides/S11Architecture';
 import S12 from './slides/S12Stack';
 import S14 from './slides/S14Features';
+import S16Demo from './slides/S16Demo';
 import S17 from './slides/S17Value';
 import S18 from './slides/S18Closing';
 
@@ -114,8 +115,10 @@ export const SLIDES: Slide[] = [
     'And they are in: in the team list, with their role, and you can see who is online. The activity feed records that they joined, and from now on everything they do carries their name. [Handover] Naoufal, show them the real thing.',
   ] },
 
-
-
+  // ── Act IV · Live Demo ──
+  { title: 'Live demo', Component: S16Demo, enter: 'fade', seconds: 120, speaker: 'naoufal', bg: ['#0b0e1a', 'rgba(80,72,228,.30)', 'rgba(118,62,235,.18)'], notes: [
+    'Let me show you the real thing. This is SellerFlow running live. We will open a session, ring up a sale, process a refund, and close the day — exactly the flow you just heard about.',
+  ] },
 
 
   // ── Act V · Product Owner: customer value and closing ──
