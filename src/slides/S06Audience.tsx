@@ -1,16 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Calculator, ClipboardList, Crown, ScanLine } from 'lucide-react';
 import type { SlideProps } from '../engine/context';
-import { EASE, Fade, Reveal } from '../ui/kit';
+import { Avatar, EASE, Fade, Reveal } from '../ui/kit';
+import { TEAM, type Member } from '../team';
 
-// the four roles a SellerFlow account can have (users.role: admin, manager, cashier, accountant)
-const ROLES = [
-  { role: 'Owner', Icon: Crown, need: 'The real numbers, tonight.', gets: 'Every section' },
-  { role: 'Cashier', Icon: ScanLine, need: 'A fast counter and the right change.', gets: 'Caisse · sales' },
-  { role: 'Manager', Icon: ClipboardList, need: 'Shelves stocked, suppliers in order.', gets: 'Inventory · purchases' },
-  { role: 'Accountant', Icon: Calculator, need: 'Clean books, ready to check.', gets: 'Expenses · accounting' },
-];
-// the shop types named on SellerFlow's own landing page
 const SHOPS = ['Cosmetics', 'Clothing', 'Electronics', 'Mini-markets', 'Instagram sellers'];
 
 export default function Audience({ step }: SlideProps) {
@@ -23,14 +15,16 @@ export default function Audience({ step }: SlideProps) {
         </div>
 
         <div className="absolute left-[120px] top-[440px] grid w-[1680px] grid-cols-4 gap-8">
-          {ROLES.map(({ role, Icon, need, gets }, i) => (
-            <motion.div key={role} className="relative flex h-[370px] flex-col overflow-hidden rounded-[30px] border border-white/10 bg-panel/80 p-10"
+          {TEAM.map((m: Member, i) => (
+            <motion.div key={m.id} className="relative flex h-[370px] flex-col overflow-hidden rounded-[30px] border border-white/10 bg-panel/80 p-10"
               initial={{ opacity: 0, y: 80 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.9 + i * 0.14 }}>
-              <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full" style={{ background: 'radial-gradient(circle, rgba(118,62,235,.35), transparent 70%)' }} />
-              <div className="flex h-[68px] w-[68px] items-center justify-center rounded-2xl" style={{ background: 'linear-gradient(140deg,#5546e5,#763eeb)' }}><Icon size={34} /></div>
-              <div className="mt-7 text-[40px] font-extrabold tracking-tight">{role}</div>
-              <div className="mt-3 text-[26px] font-light leading-snug text-mist">{need}</div>
-              <div className="mt-auto text-[16px] font-bold uppercase tracking-[.22em] text-arrow">{gets}</div>
+              <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full" style={{ background: `radial-gradient(circle, ${m.tint[1]}66, transparent 70%)` }} />
+              <div className="flex h-[68px] w-[68px] items-center justify-center rounded-2xl overflow-hidden" style={{ background: `linear-gradient(140deg,${m.tint[0]},${m.tint[1]})` }}>
+                <Avatar m={m} size={68} />
+              </div>
+              <div className="mt-7 text-[40px] font-extrabold tracking-tight">{m.name}</div>
+              <div className="mt-3 text-[26px] font-light leading-snug text-mist">{m.role}</div>
+              <div className="mt-auto text-[16px] font-bold uppercase tracking-[.22em] text-arrow">{m.built.join(' · ')}</div>
             </motion.div>
           ))}
         </div>

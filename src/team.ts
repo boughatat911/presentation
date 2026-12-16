@@ -15,15 +15,15 @@ export type Member = {
 };
 
 export const TEAM: Member[] = [
-  { id: 'yahya', name: 'Yahya El Maachi', first: 'Yahya', initials: 'YE', role: 'Product Owner', tint: ['#5546e5', '#763eeb'],
+  { id: 'yahya', name: 'Yahya El Maachi', first: 'Yahya', initials: 'YE', role: 'Product Owner', tint: ['#5546e5', '#763eeb'], photo: 'assets/yahya.jpg',
     built: ['Product vision', 'Accounting engine: journal, VAT, CPC, Bilan', 'Security: Vault, firewall, HTTPS'] },
-  { id: 'oussama', name: 'Oussama Farah', first: 'Oussama', initials: 'OF', role: 'Project Manager', tint: ['#f59e2b', '#f0713c'],
+  { id: 'oussama', name: 'Oussama Farah', first: 'Oussama', initials: 'OF', role: 'Project Manager', tint: ['#f59e2b', '#f0713c'], photo: 'assets/oussama.jpg',
     built: ['Project coordination', 'Purchases, suppliers, settings, help', 'EN · FR · ES, health checks, backups'] },
-  { id: 'soufiane', name: 'Soufiane Baghdadi', first: 'Soufiane', initials: 'SB', role: 'Tech Lead', tint: ['#0d9488', '#14b8a6'],
+  { id: 'soufiane', name: 'Soufiane Baghdadi', first: 'Soufiane', initials: 'SB', role: 'Tech Lead', tint: ['#0d9488', '#14b8a6'], photo: 'assets/soufiane.jpg',
     built: ['Technical decisions', 'AI assistant and photo tagging', 'Dashboard, analytics, landing page'] },
   { id: 'naoufal', name: 'Naoufal Bougrine', first: 'Naoufal', initials: 'NB', photo: 'assets/naoufal.png', role: 'Developer', tint: ['#4f46e5', '#a998fa'],
     built: ['Caisse: sessions, checkout, cash and TPE', 'Sales and refunds', 'Inventory, stock movements, import'] },
-  { id: 'ayoub', name: 'Ayoub Ameur', first: 'Ayoub', initials: 'AA', role: 'Developer', tint: ['#be185d', '#f472b6'],
+  { id: 'ayoub', name: 'Ayoub Ameur', first: 'Ayoub', initials: 'AA', role: 'Developer', tint: ['#be185d', '#f472b6'], photo: 'assets/ayoub.png',
     built: ['Sign-in, Google sign-in, password reset', 'Employees and email invitations', 'Permission matrix and guard'] },
 ];
 
