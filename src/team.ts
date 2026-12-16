@@ -6,6 +6,7 @@ export type Member = {
   name: string;
   first: string;
   initials: string;
+  photo?: string;
   role: string;
   /** what this person built, in customer words */
   built: string[];
@@ -20,7 +21,7 @@ export const TEAM: Member[] = [
     built: ['Project coordination', 'Purchases, suppliers, settings, help', 'EN · FR · ES, health checks, backups'] },
   { id: 'soufiane', name: 'Soufiane Baghdadi', first: 'Soufiane', initials: 'SB', role: 'Tech Lead', tint: ['#0d9488', '#14b8a6'],
     built: ['Technical decisions', 'AI assistant and photo tagging', 'Dashboard, analytics, landing page'] },
-  { id: 'naoufal', name: 'Naoufal Bougrine', first: 'Naoufal', initials: 'NB', role: 'Developer', tint: ['#4f46e5', '#a998fa'],
+  { id: 'naoufal', name: 'Naoufal Bougrine', first: 'Naoufal', initials: 'NB', photo: 'assets/naoufal.png', role: 'Developer', tint: ['#4f46e5', '#a998fa'],
     built: ['Caisse: sessions, checkout, cash and TPE', 'Sales and refunds', 'Inventory, stock movements, import'] },
   { id: 'ayoub', name: 'Ayoub Ameur', first: 'Ayoub', initials: 'AA', role: 'Developer', tint: ['#be185d', '#f472b6'],
     built: ['Sign-in, Google sign-in, password reset', 'Employees and email invitations', 'Permission matrix and guard'] },

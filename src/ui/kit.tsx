@@ -2,6 +2,7 @@ import { animate, motion } from 'motion/react';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useDeckApi } from '../engine/context';
 import { member, type Member } from '../team';
+import { asset } from '../config';
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -67,6 +68,7 @@ export function useSequence(length: number, interval: number, key: unknown = 0, 
 }
 
 export function Avatar({ m, size = 56 }: { m: Member; size?: number }) {
+  if (m.photo) return <img src={asset(m.photo)} alt={m.name} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />;
   return (
     <span className="flex shrink-0 items-center justify-center rounded-full font-extrabold text-white" style={{ width: size, height: size, fontSize: size * 0.36, background: `linear-gradient(140deg, ${m.tint[0]}, ${m.tint[1]})` }}>{m.initials}</span>
   );
